@@ -201,6 +201,20 @@ input[type=checkbox]{accent-color:var(--gold)}
  .kpi.hero{grid-column:span 1}
  .kpi.hero b{font-size:36px}
 }
+
+/* وضع الجوال الإجباري (عند فتح الصفحة بوضع "موقع سطح المكتب") */
+html.m .pos{grid-template-columns:1fr}
+html.m .receipt{position:relative;top:0}
+html.m .app{grid-template-columns:1fr}
+html.m .rail{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:20;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-inline-end:0;border-top:1px solid var(--line2);box-shadow:0 -12px 30px rgba(0,0,0,.6)}
+html.m .brand,html.m .rail-foot{display:none}
+html.m #nav{flex-direction:row;width:100%;justify-content:space-around}
+html.m #nav button{flex-direction:column;gap:2px;padding:7px 4px;font-size:12px;text-align:center;justify-content:center}
+html.m #nav button.on::after{inset-inline-end:22%;inset-inline-start:22%;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 4px 4px}
+html.m main{padding:22px 14px 110px}
+html.m .top h2{font-size:32px}
+html.m .kpi.hero{grid-column:span 1}
+html.m .kpi.hero b{font-size:36px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media print{
@@ -211,6 +225,17 @@ input[type=checkbox]{accent-color:var(--gold)}
  @page{margin:3mm}
 }
 </style>
+<script>
+/* إذا كان الهاتف يعرض الصفحة بعرض الحاسوب، نصغّر التخطيط ليبدو كالجوال */
+(function(){
+ function fit(){
+  var h=document.documentElement,sw=Math.min(screen.width,screen.height),w=window.innerWidth;
+  if(sw<=820&&w>sw*1.3){h.classList.add('m');h.style.zoom=(w/sw).toFixed(3)}
+  else{h.classList.remove('m');h.style.zoom=''}
+ }
+ fit();window.addEventListener('resize',fit);
+})();
+</script>
 </head>
 <body>
 <div class="app">
